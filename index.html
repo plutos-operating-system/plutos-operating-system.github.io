@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Plutos OS: bring your own assistant">
 <meta property="og:description" content="A free, open-source operating system for students, built around the assistant you already use.">
-<meta property="og:url" content="https://pikkoos.github.io/">
-<meta property="og:image" content="https://pikkoos.github.io/assets/brand/og.jpg">
+<meta property="og:url" content="https://plutos-operating-system.github.io/">
+<meta property="og:image" content="https://plutos-operating-system.github.io/assets/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +31,7 @@
     <a href="#phone">Your phone</a>
     <a href="#cloud">Cloud computer</a>
     <a href="#install">Install</a>
-    <a href="https://github.com/pikkoos/pikko-os">GitHub</a>
+    <a href="https://github.com/plutos-operating-system/plutos-os">GitHub</a>
   </nav>
 </header>
 
@@ -43,7 +43,7 @@
       <div class="hero-side">
         <div class="actions">
           <a class="button primary" href="#install">Install the preview</a>
-          <a class="button" href="https://github.com/pikkoos/pikko-os">Follow along on GitHub</a>
+          <a class="button" href="https://github.com/plutos-operating-system/plutos-os">Follow along on GitHub</a>
         </div>
         <p class="version">Pre-1.0. Version 0.4.0 is in testing. Phone control and the cloud computer are not built yet.</p>
       </div>
@@ -286,8 +286,8 @@
       <div class="pane" role="tabpanel" id="pane-ubuntu" aria-labelledby="tab-ubuntu">
         <p>The project is being renamed from Pikko to Plutos, so the package and the command are still called <code>pikko</code> for now. Add the package source, then install:</p>
         <div class="code"><pre><code>sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://pikkoos.github.io/pikko-os/pikko-archive-keyring.gpg | sudo tee /etc/apt/keyrings/pikko.gpg &gt;/dev/null
-printf 'Types: deb\nURIs: https://pikkoos.github.io/pikko-os\nSuites: stable\nComponents: main\nSigned-By: /etc/apt/keyrings/pikko.gpg\n' | sudo tee /etc/apt/sources.list.d/pikko.sources
+curl -fsSL https://plutos-operating-system.github.io/plutos-os/pikko-archive-keyring.gpg | sudo tee /etc/apt/keyrings/pikko.gpg &gt;/dev/null
+printf 'Types: deb\nURIs: https://plutos-operating-system.github.io/plutos-os\nSuites: stable\nComponents: main\nSigned-By: /etc/apt/keyrings/pikko.gpg\n' | sudo tee /etc/apt/sources.list.d/pikko.sources
 sudo apt update &amp;&amp; sudo apt install pikko</code></pre><button type="button" class="copy">Copy</button></div>
         <p>Log out and back in (or run <code>systemctl --user start pikko-agentd</code>), then try:</p>
         <div class="code"><pre><code>pikko ask "free up space"</code></pre><button type="button" class="copy">Copy</button></div>
@@ -296,7 +296,7 @@ sudo apt update &amp;&amp; sudo apt install pikko</code></pre><button type="butt
 
       <div class="pane" role="tabpanel" id="pane-mac" aria-labelledby="tab-mac" hidden>
         <p>On a Mac, Plutos runs as an assistant beside macOS rather than replacing it. It uses your own OpenRouter key, kept in the Keychain.</p>
-        <div class="code"><pre><code>brew install pikkoos/tap/pikko
+        <div class="code"><pre><code>brew install plutos-operating-system/tap/pikko
 brew services start pikko
 pikko ask "free up space"</code></pre><button type="button" class="copy">Copy</button></div>
         <p class="note"><code>brew services start pikko</code> starts it now and at every login. To let Plutos change screen brightness too, run <code>brew install brightness</code>.</p>
@@ -305,7 +305,7 @@ pikko ask "free up space"</code></pre><button type="button" class="copy">Copy</b
       <div class="pane" role="tabpanel" id="pane-windows" aria-labelledby="tab-windows" hidden>
         <p>On a PC, Plutos installs from a USB stick: start the computer from the stick and choose <b>Install Plutos OS</b> in the boot menu. This is pre-1.0 software (0.4.0 is in testing), so try it on a spare computer first and back up what matters.</p>
         <p>Releases and install notes are on GitHub. To hear when a release lands, open the repository on GitHub, choose <b>Watch</b>, then <b>Custom</b>, and tick <b>Releases</b>.</p>
-        <p><a class="button" href="https://github.com/pikkoos/pikko-os">Open Plutos on GitHub</a></p>
+        <p><a class="button" href="https://github.com/plutos-operating-system/plutos-os">Open Plutos on GitHub</a></p>
       </div>
     </div>
   </section>
@@ -316,10 +316,10 @@ pikko ask "free up space"</code></pre><button type="button" class="copy">Copy</b
       <p>Plutos is built in the open. We'd especially love help from people who know Wayland, Ubuntu packaging, accessibility, installers, and how students really work.</p>
     </div>
     <ul class="links">
-      <li><a href="https://github.com/pikkoos/pikko-os/blob/main/CONTRIBUTING.md">Read the contributing guide</a></li>
-      <li><a href="https://github.com/pikkoos/pikko-os">Browse the code</a></li>
-      <li><a href="https://github.com/pikkoos/pikko-os/issues">Report a bug or suggest an idea</a></li>
-      <li><a href="https://github.com/pikkoos/pikko-os/blob/main/SECURITY.md">Report a security problem privately</a></li>
+      <li><a href="https://github.com/plutos-operating-system/plutos-os/blob/main/CONTRIBUTING.md">Read the contributing guide</a></li>
+      <li><a href="https://github.com/plutos-operating-system/plutos-os">Browse the code</a></li>
+      <li><a href="https://github.com/plutos-operating-system/plutos-os/issues">Report a bug or suggest an idea</a></li>
+      <li><a href="https://github.com/plutos-operating-system/plutos-os/blob/main/SECURITY.md">Report a security problem privately</a></li>
     </ul>
   </section>
 </main>
@@ -327,7 +327,7 @@ pikko ask "free up space"</code></pre><button type="button" class="copy">Copy</b
 <footer class="foot">
   <div class="foot-inner">
     <a class="lockup small" href="./" aria-label="Plutos OS home"><img src="assets/brand/plutos-mark-on-dark.svg" alt=""><span>plutos</span></a>
-    <p>Free and open source under the <a href="https://github.com/pikkoos/pikko-os/blob/main/LICENSE">Apache-2.0 licence</a>. Formerly Pikko OS.</p>
+    <p>Free and open source under the <a href="https://github.com/plutos-operating-system/plutos-os/blob/main/LICENSE">Apache-2.0 licence</a>. Formerly Pikko OS.</p>
   </div>
 </footer>
 </body>
