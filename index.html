@@ -3,465 +3,272 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pikko OS: you ask, it does</title>
-<meta name="description" content="Pikko OS is a free, open-source desktop built on Linux. You say what you need and the computer does it. It asks before anything risky and can undo every change.">
-<meta name="theme-color" content="#0B1E2B">
-<link rel="icon" href="assets/brand/pikko-app-icon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<title>Plutos OS: bring your own assistant</title>
+<meta name="description" content="Plutos OS is a free, open-source operating system for students, built around the assistant you already use: Claude, Gemini, Grok or ChatGPT. Pre-1.0, 0.4.0 in testing.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/brand/plutos-app-icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/plutos-icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pikko OS: you ask, it does">
-<meta property="og:description" content="A free, open-source desktop built on Linux. Say what you need; it asks first and can undo anything.">
-<meta property="og:url" content="https://pikkoos.github.io/">
-<meta property="og:image" content="https://pikkoos.github.io/assets/brand/og.jpg">
+<meta property="og:title" content="Plutos OS: bring your own assistant">
+<meta property="og:description" content="A free, open-source operating system for students, built around the assistant you already use.">
+<meta property="og:url" content="https://plutos-operating-system.github.io/">
+<meta property="og:image" content="https://plutos-operating-system.github.io/assets/brand/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/sora-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <mask id="pk-counter"><rect width="100" height="100" fill="#fff"/><circle cx="56" cy="40" r="14" fill="#000"/></mask>
-    <symbol id="pk-mark" viewBox="0 0 100 100">
-      <g mask="url(#pk-counter)"><polygon points="24,40 41,40 41,76 24,95" fill="#FF8A66"/><circle cx="56" cy="40" r="32" fill="#FF8A66"/></g>
-      <path d="M56 30.5l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="#FFE2BE"/>
-    </symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
-    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
-    <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M12 17v3M8 20h8"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></symbol>
-    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></symbol>
-    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></symbol>
-  </defs>
-</svg>
-
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <a class="lockup" href="./" aria-label="Pikko home"><svg class="lockup-mark" aria-hidden="true"><use href="#pk-mark"/></svg><span class="lockup-word">pikko</span></a>
-  <nav aria-label="Main">
-    <a href="#trust">How it stays safe</a>
-    <a href="#windows">Compared with Windows</a>
-    <a href="#roadmap">Roadmap</a>
-    <a href="#install">Install</a>
-    <a href="https://github.com/pikkoos/pikko-os">GitHub</a>
-  </nav>
+<header class="top">
+  <div class="top-in">
+    <a class="lockup" href="./" aria-label="Plutos OS home"><img src="assets/brand/plutos-mark.svg" alt=""><span>plutos</span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#desktop">Desktop</a>
+      <a href="#agent">Agent mode</a>
+      <a href="#phone">Phone</a>
+      <a href="#roadmap">Cloud</a>
+      <a href="https://github.com/plutos-operating-system/plutos-os">GitHub</a>
+      <a class="button small" href="#download">Download</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title">You ask.<br>It does.</h1>
-      <div class="hero-side">
-        <p class="lede">Pikko OS is a free, open-source desktop built on Linux. Instead of hunting through settings and installers, you say what you need and the computer does it. It asks before anything risky, and it can undo every change.</p>
+    <div class="wrap grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Bring your own assistant.</h1>
+        <p class="lede">Plutos OS is a free, open-source operating system for students, built around the assistant you already use.</p>
         <div class="actions">
-          <a class="button primary" href="#install">Install the preview</a>
-          <a class="button" href="https://github.com/pikkoos/pikko-os">Follow along on GitHub</a>
+          <a class="button" href="#download">Download Plutos OS</a>
+          <a class="button ghost" href="https://github.com/plutos-operating-system/plutos-os/releases">Follow 0.4.0 on GitHub</a>
+        </div>
+        <p class="fine">Pre-1.0. Version 0.4.0 is in testing.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <figure class="hero-shot">
+        <div class="frame">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="frame-img">
+            <img src="assets/shots/home-thread.png" width="1440" height="900" alt="The Plutos home screen: a morning brief, a spreadsheet card, a card asking to delete 14 old installers and a progress card, with a rail of three jobs on the left">
+            <span class="moon-orbit" aria-hidden="true"></span>
+          </div>
+        </div>
+        <figcaption>The home screen in 0.4.0, from the test suite.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="assistant" aria-labelledby="assistant-title">
+    <div class="wrap grid">
+      <h2 id="assistant-title" class="col-6">Plutos has no AI of its own.</h2>
+      <p class="col-5 push-7 body-big">Connect the one you already pay for: Claude, Gemini, Grok or ChatGPT. The same assistant answers on your home screen, writes your daily brief and runs every job you hand over. Switch later and your files and jobs stay put.</p>
+    </div>
+  </section>
+
+  <section class="section tint" id="desktop" aria-labelledby="desktop-title">
+    <div class="wrap grid feature">
+      <div class="feature-text col-5">
+        <h2 id="desktop-title">The home screen is a conversation.</h2>
+        <p>There are no desktop icons and no app grid. Open Plutos and the assistant speaks first, with your daily brief and anything you handed over. Work arrives in the thread as cards (documents, spreadsheets, approvals, progress), and opening one fills the screen.</p>
+        <p>On the left, a rail of standing jobs takes the place of the dock. Each job is a background agent with live status, and there is no bin to empty.</p>
+      </div>
+      <figure class="feature-img col-7"><img src="assets/shots/home-panel.png" width="1440" height="900" alt="The conversation: brief, spreadsheet card, approval card and a progress card, with a message box at the bottom" loading="lazy"><figcaption>One thread, from the test suite.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="agent" aria-labelledby="agent-title">
+    <div class="wrap grid feature flip">
+      <div class="feature-text col-5">
+        <h2 id="agent-title">Agent mode: it works, you review.</h2>
+        <p>Tell the assistant what to keep doing and what it may touch. It works in the background inside that grant, and nothing sensitive happens without you: deleting, sending and spending all stop at a question. It never types your passwords or approves a payment.</p>
+        <p>When it's done, the result comes back as a Review card in your thread. You approve it, look closer, or say not now.</p>
+      </div>
+      <div class="feature-img col-7 stack">
+        <figure><img class="flat" src="assets/shots/home-jobcard.png" width="760" height="227" alt="A job card: Sunday evening, check my assignments. When: Sundays at 18:00. Looks at: your files, your documents. Asks you first: anything that changes or deletes something. Never: send messages, spend money." loading="lazy"><figcaption>The terms of a job, written in plain words.</figcaption></figure>
+        <figure><img class="flat" src="assets/shots/home-approval.png" width="760" height="126" alt="A card reading Needs your OK: Delete 14 old installers from Downloads, with buttons Delete them, See the list and Not now" loading="lazy"><figcaption>A Review card. Both from the test suite.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="office" aria-labelledby="office-title">
+    <div class="wrap grid feature">
+      <div class="feature-text col-5">
+        <h2 id="office-title">Word and Excel files stay Word and Excel files.</h2>
+        <p>Plutos Office opens, edits and saves Word and Excel files, so coursework still goes to teachers and classmates in the formats they expect. Start from a revision timetable, a lab report or an essay, or tell the assistant what you're making.</p>
+      </div>
+      <figure class="feature-img col-7"><img src="assets/shots/office-home.png" width="1200" height="720" alt="Plutos Office: start a document, spreadsheet or presentation, templates for a revision timetable, lab report, essay, budget and class presentation, and recent files" loading="lazy"><figcaption>Office in 0.4.0, from the test suite.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="signin" aria-labelledby="signin-title">
+    <div class="wrap grid feature flip">
+      <div class="feature-text col-5">
+        <h2 id="signin-title">A sign-in screen with some care in it.</h2>
+        <p>A big clock, your name, and Pluto's heart setting over the hills. When your computer is locked, it tells you what happened overnight, like updates that installed, and lets you ask for music without unlocking.</p>
+      </div>
+      <figure class="feature-img col-7"><img src="assets/shots/greeter-single.png" width="1440" height="900" alt="The Plutos sign-in screen: a large clock reading 10:42, the user Asha, and a heart-shaped sun over rust-coloured hills" loading="lazy"><figcaption>The sign-in screen in 0.4.0, from the test suite.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section tint" id="settings" aria-labelledby="settings-title">
+    <div class="wrap grid feature">
+      <div class="feature-text col-5">
+        <h2 id="settings-title">Settings you can search.</h2>
+        <p>One list covers the assistant and your privacy, Wi-Fi, displays, sound, accessibility, updates and recovery. Type what you want to change into the search box, or just ask the assistant.</p>
+      </div>
+      <figure class="feature-img col-7"><img src="assets/shots/settings.png" width="900" height="770" alt="Plutos Settings: a searchable sidebar grouped into Assistant, Connections, This computer, You and System, with Wi-Fi and network open" loading="lazy"><figcaption>Settings in 0.4.0, from the test suite.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section dark" id="phone" aria-labelledby="phone-title">
+    <div class="wrap grid feature">
+      <div class="feature-text col-5">
+        <h2 id="phone-title">Run it from your phone.</h2>
+        <p class="badge-line"><span class="status coming">Coming</span> Not built yet. This is the plan.</p>
+        <p>Scan a QR code once to pair your phone with your computer. Then send it a task, watch the progress, and approve or decline the result from a screenshot with your private details blacked out.</p>
+        <p>The link is end-to-end encrypted. It passes through a relay that Plutos runs, and the relay only ever sees ciphertext, so it can't read your tasks or your screen.</p>
+      </div>
+      <div class="col-7 phone-wrap">
+        <div class="phone" role="group" aria-label="Mock-up of the phone app, coming later">
+          <div class="phone-in">
+            <div class="phone-top"><b>Asha's laptop</b><span class="lock">&#9679; Encrypted</span></div>
+            <div class="pcard"><b>Finish the chemistry lab write-up</b><div class="track"><i></i></div><span class="muted">Step 3 of 4. Formatting the tables</span></div>
+            <div class="pshot" role="img" aria-label="Screenshot with private details covered by black bars"><span></span><span class="x"></span><span class="w80"></span><span class="x w40"></span><small>Screenshot. Private details are hidden.</small></div>
+            <div class="pbtns"><span class="pill fill">Approve</span><span class="pill">Decline</span></div>
+          </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <figure class="desk-figure">
-      <p class="try" id="try-hint">Try it. Type in the dock at the bottom, click the suggestions, open the icons, drag the windows.</p>
-      <div class="desk-wrap" id="desk-wrap">
-        <div class="desk" id="desk" role="region" aria-label="Interactive preview of the Pikko desktop" aria-describedby="try-hint" data-wp="dawn">
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="wrap">
+      <h2 id="roadmap-title">Where it stands.</h2>
+      <ol class="strip">
+        <li><span class="status today">Available today</span><p>The assistant and the <code>pikko</code> command, on Ubuntu 26.04 and on a Mac, with ask-first approvals.</p></li>
+        <li><span class="status testing">In testing</span><p>Everything in the screenshots on this page, and installing onto a PC from a USB stick. Version 0.4.0.</p></li>
+        <li><span class="status coming">Coming</span><p>Control from your phone, over an encrypted relay.</p></li>
+        <li><span class="status planned">Planned</span><p>A full Plutos desktop in the cloud, about $3 a month for students. It doesn't exist yet, and there is nothing to sign up for.</p></li>
+      </ol>
+    </div>
+  </section>
 
-          <div class="wall" aria-hidden="true">
-            <div class="wall-sun"></div>
-            <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-              <path class="h1" d="M0 610 C 240 540 430 590 640 570 C 840 550 1000 500 1200 545 C 1320 570 1390 585 1440 575 L1440 900 L0 900 Z"/>
-              <path class="h2" d="M0 700 C 210 660 390 690 580 675 C 770 660 930 625 1130 665 C 1270 690 1370 705 1440 695 L1440 900 L0 900 Z"/>
-              <path class="h3" d="M0 790 C 260 760 520 780 770 770 C 1010 760 1230 752 1440 780 L1440 900 L0 900 Z"/>
-            </svg>
-          </div>
-
-          <!-- Menu bar -->
-          <div class="menubar glass">
-            <span class="mb-left"><svg class="mb-mark" aria-hidden="true"><use href="#pk-mark"/></svg><span id="front-title">Bakery slides</span></span>
-            <span class="mb-clock" id="clock">Sun 29 Nov 10:42</span>
-            <span class="mb-right">
-              <span class="mb-ai"><span class="dot" aria-hidden="true"></span><span id="ai-where">AI on device</span></span>
-              <svg class="mb-icon" aria-label="Wi-Fi connected" role="img"><use href="#i-wifi"/></svg>
-              <span>82%</span>
-              <button type="button" class="mb-btn" id="cc-toggle" aria-expanded="false" aria-controls="cc" aria-label="Control centre"><svg aria-hidden="true"><use href="#i-sliders"/></svg></button>
-            </span>
-          </div>
-
-          <!-- Notification -->
-          <div class="notice glass" id="notice">
-            <span class="notice-time">Tonight, 1:00 AM</span>
-            <span class="notice-title">3 updates install while you sleep</span>
-            <span class="notice-text">Nothing restarts while you're working.</span>
-          </div>
-
-          <!-- Desktop icons -->
-          <div class="icons" role="group" aria-label="Desktop">
-            <button type="button" class="dicon" data-open="files" data-folder="Home"><span class="dtile" style="background:#3559A8"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Home</button>
-            <button type="button" class="dicon" data-open="files" data-folder="Downloads"><span class="dtile" style="background:#2F6F86"><svg aria-hidden="true"><use href="#i-down"/></svg></span>Downloads</button>
-            <button type="button" class="dicon" data-open="slides"><span class="dtile" style="background:#E9714F"><svg aria-hidden="true"><use href="#i-slides"/></svg></span>Bakery slides</button>
-            <button type="button" class="dicon" data-open="tracker"><span class="dtile" style="background:#C9705A"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>Expenses</button>
-            <button type="button" class="dicon" id="wp-next"><span class="dtile ghost"><svg aria-hidden="true"><use href="#i-image"/></svg></span><span>Wallpaper: <span id="wp-name">Dawn</span></span></button>
-            <button type="button" class="dicon bin-icon" data-open="bin"><span class="dtile ghost"><svg aria-hidden="true"><use href="#i-bin"/></svg></span><span id="bin-label">Bin (3)</span></button>
-          </div>
-
-          <!-- Windows -->
-          <section class="win glass" id="win-slides" data-win="slides" aria-label="Bakery slides" style="left:70px;top:70px;width:580px;height:318px">
-            <header class="tbar"><span class="tbar-title">Bakery slides<span class="tag made">made by AI</span></span><button type="button" class="wbtn" data-close="slides" aria-label="Close Bakery slides"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
-            <div class="win-body slides-body">
-              <div class="thumbs" role="tablist" aria-label="Slides">
-                <button type="button" role="tab" class="thumb t1" data-slide="0" aria-selected="true" aria-label="Slide 1"></button>
-                <button type="button" role="tab" class="thumb t2" data-slide="1" aria-selected="false" aria-label="Slide 2" tabindex="-1"></button>
-                <button type="button" role="tab" class="thumb t3" data-slide="2" aria-selected="false" aria-label="Slide 3" tabindex="-1"></button>
-              </div>
-              <div class="slide-main" id="slide-main" data-slide="0">
-                <div class="slide s0"><b>Rise &amp; Crumb Bakery</b><span>Fresh every morning since 2019</span></div>
-                <div class="slide s1"><b>What we bake</b><span>Sourdough loaves<br>Cardamom buns<br>Custom cakes to order</span></div>
-                <div class="slide s2"><b>Come and see us</b><span>Open 7 am to 7 pm, every day<br>Orders on WhatsApp</span></div>
-              </div>
-            </div>
-          </section>
-
-          <section class="win glass" id="win-web" data-win="web" aria-label="Weather" style="left:600px;top:132px;width:440px;height:310px">
-            <header class="tbar"><span class="tbar-title"><svg class="tbar-icon" aria-hidden="true"><use href="#i-globe"/></svg>Web: weather.example</span><button type="button" class="wbtn" data-close="web" aria-label="Close weather"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
-            <div class="win-body paper weather">
-              <span class="paper-muted">Coimbatore, today</span>
-              <span class="temp">27°</span>
-              <span>Clear morning. Rain likely from 4 pm.</span>
-              <div class="hours"><span>12 pm<br>30°</span><span>2 pm<br>31°</span><span>4 pm<br>26°</span><span>6 pm<br>24°</span><span>8 pm<br>23°</span></div>
-            </div>
-          </section>
-
-          <section class="win glass" id="win-tracker" data-win="tracker" aria-label="November expenses" style="left:330px;top:84px;width:480px;height:448px" hidden>
-            <header class="tbar"><span class="tbar-title">November expenses<span class="tag made">made by AI</span></span><button type="button" class="wbtn" data-close="tracker" aria-label="Close expenses"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
-            <div class="win-body tracker">
-              <div class="spent"><span class="muted">Spent of ₹35,000 limit</span><span class="spent-total" id="spent">₹31,940</span></div>
-              <div class="bar" aria-hidden="true"><span id="spent-bar" style="width:91%"></span></div>
-              <ul class="rows" id="rows">
-                <li><span>Rent</span><span>₹15,000</span></li>
-                <li><span>Groceries</span><span>₹6,200</span></li>
-                <li><span>School fees</span><span>₹5,000</span></li>
-                <li><span>Fuel and auto</span><span>₹2,590</span></li>
-                <li><span>Bills</span><span>₹3,150</span></li>
-              </ul>
-              <form class="add" id="add-row">
-                <label class="sr" for="add-name">What</label><input id="add-name" type="text" placeholder="Add: what" autocomplete="off" required maxlength="28">
-                <label class="sr" for="add-amt">Amount in rupees</label><input id="add-amt" type="number" inputmode="numeric" placeholder="₹" min="1" max="999999" required>
-                <button type="submit" class="btn">Add</button>
-              </form>
-              <span class="muted small">Example figures. Add a row and the total updates.</span>
-            </div>
-          </section>
-
-          <section class="win glass" id="win-files" data-win="files" aria-label="Files" style="left:250px;top:120px;width:500px;height:270px" hidden>
-            <header class="tbar"><span class="tbar-title">Files: <span id="folder-name">Home</span></span><button type="button" class="wbtn" data-close="files" aria-label="Close files"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
-            <div class="win-body files">
-              <ul class="rows" id="folder-rows"></ul>
-              <span class="muted small">Ask “find the school receipt from November” instead of opening folders.</span>
-            </div>
-          </section>
-
-          <section class="win glass" id="win-bin" data-win="bin" aria-label="Bin" style="left:370px;top:140px;width:470px;height:360px" hidden>
-            <header class="tbar"><span class="tbar-title">Bin<span class="tag plain">kept 30 days</span></span><button type="button" class="wbtn" data-close="bin" aria-label="Close bin"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
-            <div class="win-body bin">
-              <ul class="rows" id="bin-rows"></ul>
-              <p class="muted empty-note" id="bin-empty" hidden>The bin is empty.</p>
-              <div class="bin-foot" id="bin-foot">
-                <div class="confirm" id="bin-confirm" hidden>
-                  <span>Delete <span id="bin-count">3</span> items forever? Snapshots don't cover the bin, so this can't be undone.</span>
-                  <span class="btns"><button type="button" class="btn go" id="bin-delete">Delete forever</button><button type="button" class="btn" id="bin-keep">Keep them</button></span>
-                </div>
-                <div class="bin-ask" id="bin-ask"><span class="muted small">Items here are deleted for good after 30 days.</span><button type="button" class="btn" id="bin-start">Empty bin</button></div>
-              </div>
-            </div>
-          </section>
-
-          <!-- What Pikko says back -->
-          <div class="ai glass" id="ai" hidden>
-            <div class="ai-head">
-              <span class="where" id="ai-tag">On this device</span>
-              <span class="asked" id="ai-asked"></span>
-              <button type="button" class="wbtn" id="ai-close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-            </div>
-            <div class="ai-body" id="ai-body" aria-live="polite"></div>
-          </div>
-
-          <!-- Control centre -->
-          <div class="cc glass" id="cc" hidden>
-            <div class="tiles">
-              <button type="button" class="tile" data-tile="wifi" aria-pressed="true"><b>Wi-Fi</b><span data-on="Home-5G" data-off="Off">Home-5G</span></button>
-              <button type="button" class="tile" data-tile="bt" aria-pressed="true"><b>Bluetooth</b><span data-on="Earbuds connected" data-off="Off">Earbuds connected</span></button>
-              <button type="button" class="tile" data-tile="focus" aria-pressed="false"><b>Focus</b><span data-on="Notifications held" data-off="Off">Off</span></button>
-              <button type="button" class="tile" data-tile="night" aria-pressed="false"><b>Night light</b><span data-on="Warmer screen" data-off="Off">Off</span></button>
-            </div>
-            <div class="cc-box">
-              <label for="cc-bright">Brightness</label><input id="cc-bright" type="range" min="20" max="100" value="100">
-              <label for="cc-vol">Sound</label><input id="cc-vol" type="range" min="0" max="100" value="40">
-            </div>
-            <div class="cc-box">
-              <span class="cc-h">Where the AI may run</span>
-              <div class="seg" role="group" aria-label="Where the AI may run">
-                <button type="button" data-where="local" aria-pressed="false">This device only</button>
-                <button type="button" data-where="hybrid" aria-pressed="true">Device + cloud</button>
-              </div>
-              <span class="muted small" id="where-note">System jobs stay on this device. Slides, documents and new tools are made in the cloud.</span>
-            </div>
-            <div class="cc-box rules-mini">
-              <span class="cc-h">What the AI does without asking</span>
-              <span><span>Volume, brightness, Wi-Fi</span><span class="sky">Just does it</span></span>
-              <span><span>Deleting or installing</span><span class="coral">Asks first</span></span>
-              <span><span>Passwords and payments</span><span>Only you</span></span>
-            </div>
-          </div>
-
-          <!-- Dock -->
-          <div class="dock-area">
-            <div class="chips" role="group" aria-label="Suggestions">
-              <button type="button" class="chip" data-ask="My Wi-Fi keeps dropping">My Wi-Fi keeps dropping</button>
-              <button type="button" class="chip" data-ask="Free up space, my laptop is full">Free up space</button>
-              <button type="button" class="chip" data-ask="Make 3 slides about my bakery">Make 3 slides about my bakery</button>
-              <button type="button" class="chip" data-ask="Track my monthly expenses">Track my expenses</button>
-            </div>
-            <div class="dock glass">
-              <form class="ask" id="ask-form" autocomplete="off">
-                <span class="ask-mark" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
-                <label class="sr" for="ask">Ask the computer</label>
-                <input id="ask" type="text" placeholder="Ask your computer anything" maxlength="120" enterkeyhint="send">
-                <button type="button" class="wbtn mic" id="mic" aria-label="Speak instead"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
-              </form>
-              <span class="dock-sep" aria-hidden="true"></span>
-              <button type="button" class="dockbtn" data-open="files" data-folder="Home" aria-label="Files"><svg aria-hidden="true"><use href="#i-folder"/></svg></button>
-              <button type="button" class="dockbtn" data-open="web" aria-label="Web"><svg aria-hidden="true"><use href="#i-globe"/></svg></button>
-              <button type="button" class="dockbtn" data-open="bin" aria-label="Bin"><svg aria-hidden="true"><use href="#i-bin"/></svg></button>
-            </div>
-          </div>
+  <section class="section tint" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <h2 id="download-title">Download Plutos OS.</h2>
+      <div class="grid dl">
+        <div class="col-5">
+          <p class="ver"><b>Version 0.4.0</b> <span class="status testing">In testing</span></p>
+          <p>ISO downloads arrive with the 0.4.0 release. Until then there is no public disk image, and this page doesn't link to one. Follow <a href="https://github.com/plutos-operating-system/plutos-os/releases">GitHub Releases</a> to see when it lands.</p>
+          <h3>What you need</h3>
+          <ul class="plain">
+            <li>A 64-bit (x86_64) PC. It starts in UEFI or legacy BIOS mode.</li>
+            <li>At least 8 GB of RAM. No graphics card is needed.</li>
+            <li>A USB stick with room for the image, about 3 GB.</li>
+          </ul>
+          <p class="fine-dark">These are the targets in the design. This is pre-1.0 software, so try it on a spare computer first.</p>
+        </div>
+        <div class="col-6 push-7">
+          <h3>Install from a USB stick</h3>
+          <ol class="steps">
+            <li><span>Write the Plutos image to a USB stick.</span></li>
+            <li><span>Start the PC from the stick.</span></li>
+            <li><span>Choose <b>Install Plutos OS</b> in the boot menu.</span></li>
+          </ol>
+          <p>Already on Ubuntu 26.04 or a Mac? You can add the assistant to what you have, below. Android and iPhone apps are planned; Apple limits what apps can change on an iPhone, so Plutos will do less there.</p>
         </div>
       </div>
-      <figcaption>A working mock-up of the Pikko desktop, which is still being built. It runs in your browser and changes nothing on your computer. Today's release is the AI core behind it, the <code>pikko</code> command: it asks before anything risky and can undo.</figcaption>
-    </figure>
-  </section>
 
-  <section class="band stack" id="today" aria-labelledby="today-title">
-    <div class="band-head">
-      <h2 id="today-title">What works today.</h2>
-      <p>The desktop above is a mock-up of where Pikko is going. What ships now is the part that keeps you in charge: the real <code>pikko</code> command shows exactly what it will change, waits for your OK, and can put it all back. 23 seconds, no sound.</p>
-    </div>
-    <figure class="demo">
-      <video controls muted playsinline preload="none" poster="assets/video/pikko-demo-poster.jpg" width="1280" height="720">
-        <source src="assets/video/pikko-demo.mp4" type="video/mp4">
-        <a href="assets/video/pikko-demo.mp4">Download the demo video (MP4)</a>
-      </video>
-      <figcaption>Real output from pikko 0.3.0, recorded in its built-in test mode, which uses a pretend home folder. “Free up space” waits for <code>pikko approve</code>, and <code>pikko undo</code> puts everything back.</figcaption>
-    </figure>
-  </section>
-
-  <section class="band" id="trust" aria-labelledby="trust-title">
-    <div class="band-head">
-      <h2 id="trust-title">It asks before it acts.</h2>
-      <p>An assistant that can change your computer has to earn your trust. These are the rules Pikko is built on.</p>
-    </div>
-    <dl class="rules">
-      <div><dt>Ask first, undo anything</dt><dd>Risky actions wait for your OK, and every system change is snapshotted before it happens.</dd></div>
-      <div><dt>You keep the keys</dt><dd>The AI never types passwords, approves payments or sends messages on its own.</dd></div>
-      <div><dt>Private by default</dt><dd>System control runs on a local model that works offline. Cloud AI is visible, opt-in and can be switched off.</dd></div>
-      <div><dt>Free for everyday use</dt><dd>No ads, and no selling your data. Pikko is open source under Apache-2.0.</dd></div>
-      <div><dt>Still a real computer</dt><dd>The goal is an operating system, not a chat window: windows, a dock, a Bin, a lock screen, and your usual apps when you want them.</dd></div>
-    </dl>
-  </section>
-
-  <section class="band stack" id="windows" aria-labelledby="windows-title">
-    <div class="band-head">
-      <h2 id="windows-title">Pikko OS and Windows, side by side.</h2>
-      <p>The same everyday jobs, done both ways. Pikko is an early preview, so every row says whether it works today or is still coming.</p>
-    </div>
-    <table class="compare">
-      <caption class="sr">How everyday jobs are done on Windows and on Pikko OS</caption>
-      <thead><tr><th scope="col">The job</th><th scope="col">On Windows</th><th scope="col">On Pikko OS</th></tr></thead>
-      <tbody>
-        <tr>
-          <th scope="row">Run out of space</th>
-          <td class="cmp-win" data-label="On Windows">Storage Sense and Disk Cleanup suggest what to remove, and you choose.</td>
-          <td class="cmp-pk" data-label="On Pikko OS">It shows exactly what it would move, waits for your OK, and can put it all back.<span class="status today">Works today</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Undo a change</th>
-          <td class="cmp-win" data-label="On Windows">Go back to a restore point, if System Restore is turned on. Points are made at set moments, such as before updates.</td>
-          <td class="cmp-pk" data-label="On Pikko OS">A snapshot is taken before every change it makes. Say “undo that” to go back.<span class="status today">Works today</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Change a setting</th>
-          <td class="cmp-win" data-label="On Windows">Find it in Settings or the older Control Panel, or search for it by name.</td>
-          <td class="cmp-pk" data-label="On Pikko OS">Say it in plain words instead of hunting for it, for example “turn the volume down”.<span class="status today">Works today</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Fix a problem, like Wi-Fi dropping</th>
-          <td class="cmp-win" data-label="On Windows">Run a troubleshooter, or search for the error and follow the steps.</td>
-          <td class="cmp-pk" data-label="On Pikko OS">It looks for the cause, explains it in plain words, and fixes it after you say OK.<span class="status building">Being built</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Make slides, a document or a spreadsheet</th>
-          <td class="cmp-win" data-label="On Windows">The full Office apps need a Microsoft 365 subscription or a one-off purchase. Simpler versions are free in the browser.</td>
-          <td class="cmp-pk" data-label="On Pikko OS">Ask, and it's made for you. Export to Word, Excel, PowerPoint or PDF.<span class="status planned">Planned</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Get a small tool, like an expense tracker</th>
-          <td class="cmp-win" data-label="On Windows">Find an app in the Microsoft Store or online, install it and learn it.</td>
-          <td class="cmp-pk" data-label="On Pikko OS">Describe what you need, and a small working app is made for you.<span class="status planned">Planned</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Price</th>
-          <td class="cmp-win" data-label="On Windows">A paid licence, usually included in the price of the computer.</td>
-          <td class="cmp-pk" data-label="On Pikko OS">Free and open source.<span class="status today">Works today</span></td>
-        </tr>
-        <tr>
-          <th scope="row">Ads and your data</th>
-          <td class="cmp-win" data-label="On Windows">Start and other places can show suggested apps and offers. Basic diagnostic data goes to Microsoft and can't be switched off on Home or Pro.</td>
-          <td class="cmp-pk" data-label="On Pikko OS">No ads, and no selling your data. The AI that runs your computer works on the computer itself; cloud AI is opt-in, with your own key.<span class="status today">Works today</span></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="still">
-      <h3>Where Windows is still the better choice</h3>
-      <ul>
-        <li>You need a program that only runs on Windows. Pikko can't run <code>.exe</code> files. Web apps and Flatpak apps cover a lot, but not everything.</li>
-        <li>You play games that need Windows or its anti-cheat software.</li>
-        <li>You rely on a printer, scanner or other device whose maker only supports Windows.</li>
-        <li>You want something finished today. Pikko is an early preview, and the full desktop isn't out yet.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="band" id="roadmap" aria-labelledby="roadmap-title">
-    <div class="band-head">
-      <h2 id="roadmap-title">Where it's going.</h2>
-      <p>Pikko grows in four steps. It starts as an assistant on top of Ubuntu, and ends as its own operating system that you install from a USB stick.</p>
-    </div>
-    <ol class="phases">
-      <li class="now">
-        <p class="phase-when">Now</p>
-        <h3>The AI core</h3>
-        <p>System control with ask-first approvals and snapshots, a local model, and a desktop with the ask bar in the dock. The core and the <code>pikko</code> command are out; the desktop is being built.</p>
-      </li>
-      <li>
-        <p class="phase-when">Next</p>
-        <h3>Make, don't install</h3>
-        <p>Documents, slides, spreadsheets and small apps made when you ask, with export to Word, Excel, PowerPoint and PDF.</p>
-      </li>
-      <li>
-        <p class="phase-when">Then</p>
-        <h3>The full desktop</h3>
-        <p>Built-in apps, a control centre, an overview of your windows, the Bin and a lock screen.</p>
-      </li>
-      <li class="destination">
-        <p class="phase-when">On the way</p>
-        <h3>Pikko OS, a complete operating system of its own</h3>
-        <p>Not an app on top of something else: its own installer on a USB stick, so you can try it before you install, and a move-over assistant that brings your files across from Windows. The installer and move-over screens are already designed.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="band" id="platforms" aria-labelledby="platforms-title">
-    <div class="band-head">
-      <h2 id="platforms-title">Linux first. Mac now. Phones later.</h2>
-      <p>Pikko is built on Linux, and every new feature arrives there first. On a Mac it already runs as an assistant. Android and iPhone come later.</p>
-    </div>
-    <ul class="platforms">
-      <li class="home">
-        <h3>Linux</h3>
-        <p class="status today">Available today on Ubuntu 26.04</p>
-        <p>The only place Pikko becomes the whole desktop. The AI core and the <code>pikko</code> command work today, with system snapshots for undo. The desktop is being built.</p>
-        <a class="platform-link" href="#install" data-install="tab-ubuntu">Install on Ubuntu</a>
-      </li>
-      <li>
-        <h3>Mac</h3>
-        <p class="status today">Available today, as an assistant</p>
-        <p>Runs beside macOS rather than replacing it, with the same ask-first approvals and undo.</p>
-        <a class="platform-link" href="#install" data-install="tab-mac">Install on Mac</a>
-      </li>
-      <li>
-        <h3>Android</h3>
-        <p class="status planned">Planned</p>
-        <p>An assistant for your Android phone. Not started yet.</p>
-      </li>
-      <li>
-        <h3>iPhone and iPad</h3>
-        <p class="status planned">Planned</p>
-        <p>An assistant for iOS. Apple limits what apps can change on an iPhone, so Pikko will be able to do less there than on a computer.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section class="band" id="install" aria-labelledby="install-title">
-    <div class="band-head">
-      <h2 id="install-title">Try the early preview.</h2>
-      <p>For now you'll need to be comfortable pasting commands into a terminal. Pikko installs beside what you already have: your files, apps and settings stay as they are, and it keeps itself up to date.</p>
-    </div>
-
-    <div class="install">
+      <h3 class="sub">Add the assistant to Ubuntu or a Mac</h3>
+      <div class="install">
       <div class="tabs" role="tablist" aria-label="Your computer">
         <button type="button" role="tab" id="tab-ubuntu" aria-controls="pane-ubuntu" aria-selected="true">Ubuntu 26.04</button>
         <button type="button" role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false" tabindex="-1">Mac</button>
-        <button type="button" role="tab" id="tab-windows" aria-controls="pane-windows" aria-selected="false" tabindex="-1">Windows</button>
       </div>
 
       <div class="pane" role="tabpanel" id="pane-ubuntu" aria-labelledby="tab-ubuntu">
-        <p>Add the Pikko package source, then install:</p>
+        <p>The project is being renamed from Pikko to Plutos, so the package and the command are still called <code>pikko</code> for now. Add the package source, then install:</p>
         <div class="code"><pre><code>sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://pikkoos.github.io/pikko-os/pikko-archive-keyring.gpg | sudo tee /etc/apt/keyrings/pikko.gpg &gt;/dev/null
-printf 'Types: deb\nURIs: https://pikkoos.github.io/pikko-os\nSuites: stable\nComponents: main\nSigned-By: /etc/apt/keyrings/pikko.gpg\n' | sudo tee /etc/apt/sources.list.d/pikko.sources
+curl -fsSL https://plutos-operating-system.github.io/plutos-os/pikko-archive-keyring.gpg | sudo tee /etc/apt/keyrings/pikko.gpg &gt;/dev/null
+printf 'Types: deb\nURIs: https://plutos-operating-system.github.io/plutos-os\nSuites: stable\nComponents: main\nSigned-By: /etc/apt/keyrings/pikko.gpg\n' | sudo tee /etc/apt/sources.list.d/pikko.sources
 sudo apt update &amp;&amp; sudo apt install pikko</code></pre><button type="button" class="copy">Copy</button></div>
         <p>Log out and back in (or run <code>systemctl --user start pikko-agentd</code>), then try:</p>
         <div class="code"><pre><code>pikko ask "free up space"</code></pre><button type="button" class="copy">Copy</button></div>
-        <p class="note">“Free up space” shows exactly what it would move and waits until you run <code>pikko approve</code> with the request's ID. After that, <code>pikko undo</code> puts everything back. To remove Pikko, run <code>sudo apt purge pikko</code>. It never touches your files or settings.</p>
+        <p class="note">“Free up space” shows exactly what it would move and waits until you run <code>pikko approve</code> with the request's ID. After that, <code>pikko undo</code> puts everything back. To remove Plutos, run <code>sudo apt purge pikko</code>. It never touches your files or settings.</p>
       </div>
 
       <div class="pane" role="tabpanel" id="pane-mac" aria-labelledby="tab-mac" hidden>
-        <p>On a Mac, Pikko runs as an assistant beside macOS rather than replacing it. It uses your own OpenRouter key, kept in the Keychain.</p>
-        <div class="code"><pre><code>brew install pikkoos/tap/pikko
+        <p>On a Mac, Plutos runs as an assistant beside macOS rather than replacing it. It uses your own OpenRouter key, kept in the Keychain.</p>
+        <div class="code"><pre><code>brew install plutos-operating-system/plutos/pikko
 brew services start pikko
 pikko ask "free up space"</code></pre><button type="button" class="copy">Copy</button></div>
-        <p class="note"><code>brew services start pikko</code> starts it now and at every login. To let Pikko change screen brightness too, run <code>brew install brightness</code>.</p>
+        <p class="note"><code>brew services start pikko</code> starts it now and at every login. To let Plutos change screen brightness too, run <code>brew install brightness</code>.</p>
+      </div>
       </div>
 
-      <div class="pane" role="tabpanel" id="pane-windows" aria-labelledby="tab-windows" hidden>
-        <p>Pikko doesn't run on Windows yet. A USB installer and an assistant that moves your files over from Windows are planned for the last step of the roadmap.</p>
-        <p>To hear when a release lands, open the repository on GitHub, choose <b>Watch</b>, then <b>Custom</b>, and tick <b>Releases</b>.</p>
-        <p><a class="button" href="https://github.com/pikkoos/pikko-os">Open Pikko on GitHub</a></p>
+
+      <details class="windows">
+        <summary>Where Windows is still the better choice</summary>
+        <ul class="plain">
+          <li>You need a program that only runs on Windows. Plutos can't run <code>.exe</code> files. Web apps and Flatpak apps cover a lot, but not everything.</li>
+          <li>You play games that need Windows or its anti-cheat software.</li>
+          <li>You rely on a printer, scanner or other device whose maker only supports Windows.</li>
+          <li>You want something finished today. Plutos is pre-1.0 and 0.4.0 is still in testing.</li>
+        </ul>
+      </details>
+
+      <div class="earlier">
+        <div>
+          <h3>Earlier: the pikko command</h3>
+          <p>The first thing Plutos shipped was the command line assistant. Real output from version 0.3.0, recorded in its built-in test mode, which uses a pretend home folder. “Free up space” waits for <code>pikko approve</code>, and <code>pikko undo</code> puts everything back. 23 seconds, no sound.</p>
+        </div>
+        <video controls muted playsinline preload="none" poster="assets/video/pikko-demo-poster.jpg" width="1280" height="720">
+          <source src="assets/video/pikko-demo.mp4" type="video/mp4">
+          <a href="assets/video/pikko-demo.mp4">Download the demo video (MP4)</a>
+        </video>
       </div>
     </div>
-  </section>
-
-  <section class="band" id="help" aria-labelledby="help-title">
-    <div class="band-head">
-      <h2 id="help-title">Help build it.</h2>
-      <p>Pikko is built in the open. We'd especially love help from people who know Wayland, Ubuntu packaging, local language models, accessibility and installers.</p>
-    </div>
-    <ul class="links">
-      <li><a href="https://github.com/pikkoos/pikko-os/blob/main/CONTRIBUTING.md">Read the contributing guide</a></li>
-      <li><a href="https://github.com/pikkoos/pikko-os">Browse the code</a></li>
-      <li><a href="https://github.com/pikkoos/pikko-os/issues">Report a bug or suggest an idea</a></li>
-      <li><a href="https://github.com/pikkoos/pikko-os/blob/main/SECURITY.md">Report a security problem privately</a></li>
-    </ul>
   </section>
 </main>
 
 <footer class="foot">
-  <svg class="foot-hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 110 C 240 40 430 90 640 70 C 840 50 1000 0 1200 45 C 1320 70 1390 85 1440 75 L1440 300 L0 300 Z" fill="#244451"/>
-    <path d="M0 200 C 260 170 520 190 770 180 C 1010 170 1230 162 1440 190 L1440 300 L0 300 Z" fill="#132C37"/>
-  </svg>
-  <div class="foot-inner">
-    <a class="lockup small" href="./" aria-label="Pikko home"><svg class="lockup-mark" aria-hidden="true"><use href="#pk-mark"/></svg><span class="lockup-word">pikko</span></a>
-    <p>Free and open source under the <a href="https://github.com/pikkoos/pikko-os/blob/main/LICENSE">Apache-2.0 licence</a>.</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="lockup" href="./" aria-label="Plutos OS home"><img src="assets/brand/plutos-mark-on-dark.svg" alt=""><span>plutos</span></a>
+        <p>Free and open source. Formerly Pikko OS.</p>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <a href="#desktop">Desktop</a>
+        <a href="#agent">Agent mode</a>
+        <a href="#phone">Phone</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <nav aria-label="Download">
+        <h2>Download</h2>
+        <a href="#download">Install Plutos OS</a>
+        <a href="https://github.com/plutos-operating-system/plutos-os/releases">Releases</a>
+      </nav>
+      <nav aria-label="Community">
+        <h2>Community</h2>
+        <a href="https://github.com/plutos-operating-system/plutos-os">Source code</a>
+        <a href="https://github.com/plutos-operating-system/plutos-os/blob/main/CONTRIBUTING.md">Contribute</a>
+        <a href="https://github.com/plutos-operating-system/plutos-os/issues">Report a bug</a>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="https://github.com/plutos-operating-system/plutos-os/blob/main/LICENSE">Licence (Apache-2.0)</a>
+        <a href="https://github.com/plutos-operating-system/plutos-os/blob/main/SECURITY.md">Security policy</a>
+      </nav>
+    </div>
   </div>
 </footer>
 </body>

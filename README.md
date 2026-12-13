@@ -1,6 +1,6 @@
-# pikkoos.github.io
+# plutos-operating-system.github.io
 
-The landing page for [Pikko OS](https://github.com/pikkoos/pikko-os), served at **https://pikkoos.github.io/**.
+The landing page for [Pikko OS](https://github.com/plutos-operating-system/plutos-os), served at **https://plutos-operating-system.github.io/**.
 
 It is plain HTML, CSS and JavaScript with no build step. GitHub Pages publishes the `main` branch as it is.
 
@@ -14,7 +14,7 @@ It is plain HTML, CSS and JavaScript with no build step. GitHub Pages publishes 
 
 The desktop in the hero runs only in the visitor's browser. Requests typed into it are matched by keywords; nothing is sent anywhere.
 
-The apt repository stays at `https://pikkoos.github.io/pikko-os/`, published by the pikko-os release workflow. This site never touches it.
+The apt repository stays at `https://plutos-operating-system.github.io/plutos-os/`, published by the pikko-os release workflow. This site never touches it.
 
 ## Preview locally
 
