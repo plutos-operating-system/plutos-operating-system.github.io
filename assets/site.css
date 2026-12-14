@@ -154,16 +154,18 @@ figcaption{margin-top:12px;font-size:.92rem;color:var(--muted)}
 .pill{flex:1;text-align:center;border:1.5px solid var(--text);border-radius:99px;padding:6px 10px;font-weight:600;font-size:.9rem}
 .pill.fill{background:var(--rust);border-color:var(--rust);color:#fff}
 
-/* Status strip */
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--text)}
-.strip li{padding:24px 28px 0 0;display:grid;gap:14px;align-content:start;justify-items:start}
-.strip li+li{padding-left:28px;border-left:1px solid var(--line)}
-.strip p{color:var(--text);font-size:.98rem}
-@media (max-width:900px){
-  .strip{grid-template-columns:1fr 1fr}
-  .strip li,.strip li+li{padding:24px 16px 24px 0;border-left:0;border-bottom:1px solid var(--line)}
-}
-@media (max-width:540px){.strip{grid-template-columns:1fr}}
+/* Roadmap */
+.road-lead{color:var(--muted);max-width:60ch;margin-top:12px}
+.road{margin-top:40px;border-top:2px solid var(--text)}
+.road>li{display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.road-when{display:grid;gap:12px;align-content:start;justify-items:start}
+.road-v{font-family:var(--f-display);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;line-height:1;color:var(--text)}
+.road-what h3{font-size:1.15rem;font-weight:600;margin-bottom:10px}
+.road-what ul{display:grid;gap:8px;max-width:68ch}
+.road-what li{color:var(--text);font-size:.98rem;padding-left:1.1em;position:relative}
+.road-what li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--lrust)}
+@media (max-width:640px){.road>li{grid-template-columns:1fr;gap:14px}.road-when{grid-auto-flow:column;align-items:center;justify-content:start;gap:14px}}
+
 
 /* Download */
 .dl{margin-top:36px;align-items:start}
