@@ -1,53 +1,33 @@
-// Plutos OS landing page. Everything runs in the browser; nothing is sent anywhere.
+// Plutos website. Everything runs in the browser; nothing is sent anywhere.
 (() => {
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  /* ---------- Mobile menu ---------- */
-  const btn = $('#menu-btn');
-  const nav = $('#nav');
-  const setMenu = (open) => {
-    btn.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('open', open);
+  /* ---------- Links to the old one-page site still find their place ---------- */
+  const moved = {
+    pap: 'how.html', demo: 'how.html#demo', rules: 'how.html#rules', targets: 'how.html#targets', build: 'build.html',
+    roadmap: 'roadmap.html', download: 'install.html', agent: 'roadmap.html', office: '#desktop',
   };
-  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
-  $$('a', nav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); }
-  });
+  const follow = () => {
+    const to = $('.hero') && moved[location.hash.slice(1)];
+    if (to) location.replace(to);
+  };
+  follow();
+  addEventListener('hashchange', follow);
 
-  /* ---------- Install tabs ---------- */
-  const tabs = $$('[role="tab"][aria-controls]');
-  const select = (tab, focus) => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) tab.focus();
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
-    t.addEventListener('keydown', (e) => {
-      const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (move) { e.preventDefault(); select(tabs[(i + move + tabs.length) % tabs.length], true); }
-      if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
-      if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
-    });
-  });
-  // Open the tab that matches the visitor's computer.
-  const ua = navigator.userAgent;
-  if (/Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua)) select(document.getElementById('tab-mac'));
+  /* ---------- One request, with a yes, a no and a way back ---------- */
+  $$('[data-try]').forEach((box) => box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go]');
+    if (!b) return;
+    $$('[data-step]', box).forEach((s) => { s.hidden = s.dataset.step !== b.dataset.go; });
+    $(`[data-step="${b.dataset.go}"] .big`, box).focus({ preventScroll: true });
+  }));
 
   /* ---------- Copy buttons ---------- */
-  $$('.copy').forEach((b) => {
-    b.addEventListener('click', async () => {
-      const code = b.parentElement.querySelector('code').innerText;
-      try { await navigator.clipboard.writeText(code); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; }
-      setTimeout(() => { b.textContent = 'Copy'; }, 2000);
-    });
-  });
+  $$('.copy').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('code', b.parentElement).textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+  }));
 
   /* ---------- The example: an app, and what the assistant reads ----------
      The lines follow core/pap-tree's outline: <change> [<key>] <role> "<name>" <states> = "<value>". */
@@ -107,7 +87,7 @@
       light(k, true); setTimeout(() => light(k, false), 900);
       if (k === 'send') askSend();
       else if (k === 'save') save();
-      else if (f.paid.checked) add('It is already marked as paid.', 'say');
+      else if (f.paid.checked) add('It’s already marked as paid.', 'say');
       else { f.paid.checked = true; dirty('paid'); }
     }));
     draw();

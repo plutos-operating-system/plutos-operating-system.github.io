@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install Plutos</title>
+<meta name="description" content="Add the Plutos assistant to Ubuntu 26.04 or a Mac, and what to know about the whole desktop.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://plutos-operating-system.github.io/install.html">
+<link rel="icon" href="assets/brand/plutos-app-icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/plutos-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Plutos blog" href="blog/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Install Plutos">
+<meta property="og:description" content="Add the Plutos assistant to Ubuntu 26.04 or a Mac, and what to know about the whole desktop.">
+<meta property="og:url" content="https://plutos-operating-system.github.io/install.html">
+<meta property="og:image" content="https://plutos-operating-system.github.io/assets/brand/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="word" href="./" aria-label="Plutos home"><svg viewBox="16 -20 446 120" aria-hidden="true"><mask id="pm"><rect width="110" height="110" fill="#fff"/><path transform="translate(55 46.5) scale(1.5)" d="M0 10C-14 0-14-12-6-12-2-12 0-9 0-7 0-9 2-12 6-12 14-12 14 0 0 10Z"/></mask><path mask="url(#pm)" fill="currentColor" d="M26 10H54A34 34 0 1 1 38 74V88A10 10 0 0 1 18 88V18A8 8 0 0 1 26 10Z"/><text x="97" y="78" font-size="120.1" letter-spacing="-4.2" fill="currentColor">lutos</text></svg></a><nav aria-label="Main"><a href="ask.html"><span class="l">What you can ask</span><span class="s">Ask</span></a><a href="how.html" class=wide>How it works</a><a href="build.html"><span class="l">Build an app</span><span class="s">Build</span></a><a href="blog/">Blog</a><a href="install.html" class=wide aria-current=page>Download</a></nav></header>
+<main id="main">
+<section class="pad open"><h1>Install Plutos</h1><p>Version 0.4.1. It’s an early preview, so try it on a computer you can spare first. The project used to be called Pikko, so the package and the command are still named <code>pikko</code>.</p></section>
+<section class="pad-x steps-page">
+<div class="split" id="ubuntu"><div><h2 class="mid">Ubuntu 26.04</h2><p>This adds the assistant to the Ubuntu you have. Your files, apps and settings stay as they are.</p></div><div>
+<h3>Add the package source, then install</h3><div class="code"><pre><code>sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://plutos-operating-system.github.io/plutos-os/pikko-archive-keyring.gpg | sudo tee /etc/apt/keyrings/pikko.gpg &gt;/dev/null
+printf 'Types: deb\nURIs: https://plutos-operating-system.github.io/plutos-os\nSuites: stable\nComponents: main\nSigned-By: /etc/apt/keyrings/pikko.gpg\n' | sudo tee /etc/apt/sources.list.d/pikko.sources
+sudo apt update &amp;&amp; sudo apt install pikko</code></pre><button type="button" class="copy">Copy</button></div>
+<h3>Log out and in again, or start it now</h3><div class="code"><pre><code>systemctl --user start pikko-agentd</code></pre><button type="button" class="copy">Copy</button></div>
+<p class="mut">To remove it, run <code>sudo apt purge pikko</code>. It never touches your files or settings.</p></div></div>
+<div class="split" id="mac"><div><h2 class="mid">Mac</h2><p>Plutos runs beside macOS. It doesn’t replace it.</p></div><div>
+<div class="code"><pre><code>brew install plutos-operating-system/plutos/pikko
+brew services start pikko</code></pre><button type="button" class="copy">Copy</button></div>
+<p class="mut">The second line starts it now and at every login. To let Plutos change the screen’s brightness too, run <code>brew install brightness</code>.</p></div></div>
+<div class="split" id="first"><div><h2 class="mid">Ask for something</h2><p>This one works with no model and no internet.</p></div><div>
+<div class="code"><pre><code>pikko ask "free up space"</code></pre><button type="button" class="copy">Copy</button></div>
+<p>It shows exactly what it would move, and waits. Say yes with the id it printed, and take it back whenever you like.</p>
+<div class="code"><pre><code>pikko approve &lt;id&gt;
+pikko undo</code></pre><button type="button" class="copy">Copy</button></div>
+<video controls muted playsinline preload="none" poster="assets/video/pikko-demo-poster.jpg" width="1280" height="720"><source src="assets/video/pikko-demo.mp4" type="video/mp4"><a href="assets/video/pikko-demo.mp4">Download the demo video (MP4)</a></video>
+<p class="mut">Real output from version 0.3.0, in its test mode with a pretend home folder. 23 seconds, no sound.</p></div></div>
+<div class="split" id="download"><div><h2 class="mid">The whole desktop</h2><p>Being tested now. There’s no public image yet; the first one will be here once it’s signed.</p></div><div>
+<h3>What you’ll need</h3><ul><li>A 64-bit Intel or AMD PC with 8 GB of memory. No graphics card is needed.</li><li>About 41 GB of free disk.</li><li>A USB stick with room for the image, about 3 GB.</li></ul>
+<p>You’ll be able to run it from the stick without installing, or install it beside Windows or on the whole disk. <a href="https://github.com/plutos-operating-system/plutos-os/releases">Follow the releases</a> to hear when it’s here, or <a href="https://github.com/plutos-operating-system/plutos-os/tree/main/os/image">build the image yourself</a>.</p></div></div>
+<div class="split" id="windows"><div><h2 class="mid">When Windows is the better choice</h2></div><div><ul>
+<li>You need a program that only runs on Windows. Plutos can’t run <code>.exe</code> files. Web apps and Flatpak apps cover a lot, but not everything.</li>
+<li>You play games that need Windows or its anti-cheat software.</li><li>You rely on a printer, scanner or other device whose maker only supports Windows.</li><li>You want something finished today.</li></ul></div></div>
+</section>
+</main>
+<footer class="foot"><p>Plutos is free and open source, under Apache 2.0.</p><nav aria-label="More"><a href="how.html">How it works</a><a href="install.html">Install</a><a href="roadmap.html">Roadmap</a><a href="https://github.com/plutos-operating-system/plutos-os/blob/main/SECURITY.md">Security</a><a href="https://github.com/plutos-operating-system/plutos-os">GitHub</a><a href="blog/feed.xml">RSS</a></nav></footer>
+</body>
+</html>
