@@ -209,3 +209,12 @@ figcaption{margin-top:12px;font-size:.92rem;color:var(--muted)}
 .foot nav a:hover{color:#fff;text-decoration:underline}
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1 / -1}}
 @media (max-width:540px){.actions .button{flex:1 1 100%;text-align:center}}
+
+/* The protocol's table */
+.pap table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(22,20,26,.45)}
+.pap caption{text-align:left;font-weight:600;padding:0 0 12px}
+.pap th,.pap td{text-align:left;padding:15px 18px;border-top:1px solid var(--line);vertical-align:top}
+.pap thead th,.pap thead td{border-top:0}
+.pap tbody th{font-weight:500;color:var(--muted)}
+.pap td:last-child{font-weight:600}
+@media (max-width:560px){.pap th,.pap td{padding:11px 10px;font-size:.9rem}}
