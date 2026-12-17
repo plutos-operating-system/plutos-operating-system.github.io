@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 106" width="512" height="512">
-  <mask id="k"><rect width="106" height="106" fill="#fff"/><path transform="translate(55 46.5) scale(1.5)" d="M0 10C-14 0-14-12-6-12-2-12 0-9 0-7 0-9 2-12 6-12 14-12 14 0 0 10Z" fill="#000"/></mask>
-  <path mask="url(#k)" fill="#1F4FC4" d="M26 10H54A34 34 0 1 1 38 74V88A10 10 0 0 1 18 88V18A8 8 0 0 1 26 10Z"/>
-</svg>
