@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plutos OS: bring your own assistant</title>
+<title>Plutos OS: an assistant that doesn't have to guess</title>
 <meta name="description" content="Plutos OS is a free, open-source operating system for everyone, with an assistant that runs on the model you choose: your own OpenRouter key, or a model on your computer. Pre-1.0, 0.4.0 in testing.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/brand/plutos-app-icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/plutos-icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Plutos OS: bring your own assistant">
+<meta property="og:title" content="Plutos OS: an assistant that doesn't have to guess">
 <meta property="og:description" content="A free, open-source operating system for everyone, with an assistant that runs on the model you choose.">
 <meta property="og:url" content="https://plutos-operating-system.github.io/">
 <meta property="og:image" content="https://plutos-operating-system.github.io/assets/brand/og.jpg">
@@ -28,9 +28,8 @@
     <a class="lockup" href="./" aria-label="Plutos OS home"><img src="assets/brand/plutos-mark.svg" alt=""><span>plutos</span></a>
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
-      <a href="#desktop">Desktop</a>
-      <a href="#agent">Agent mode</a>
       <a href="#pap">Protocol</a>
+      <a href="#desktop">Desktop</a>
       <a href="#phone">Phone</a>
       <a href="#roadmap">Roadmap</a>
       <a href="https://github.com/plutos-operating-system/plutos-os">GitHub</a>
@@ -41,64 +40,110 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap grid">
-      <div class="hero-copy">
-        <h1 id="hero-title">Bring your own assistant.</h1>
-        <p class="lede">Plutos OS is a free, open-source operating system for everyone, with an assistant that runs on the model you choose.</p>
-        <div class="actions">
-          <a class="button" href="#download">Download Plutos OS</a>
-          <a class="button ghost" href="https://github.com/plutos-operating-system/plutos-os/releases">Follow 0.4.0 on GitHub</a>
+    <div class="wrap">
+      <h1 id="hero-title">Your assistant shouldn't have to guess.</h1>
+      <div class="hero-row">
+        <p class="lede">Most assistants take a picture of your screen, guess where the button is, and click. In Plutos OS, apps tell the assistant what they show, so it reads the words and presses Save by name.</p>
+        <div class="hero-do">
+          <div class="actions">
+            <a class="button ice" href="#download">Download Plutos OS</a>
+            <a class="button line" href="#pap">See how it works</a>
+          </div>
+          <p class="fine">Free and open source, for everyone. Plutos OS is an early preview, and this protocol is still being built: it's switched off by default.</p>
         </div>
-        <p class="fine">Pre-1.0. Version 0.4.0 is in testing.</p>
       </div>
     </div>
     <div class="wrap">
-      <figure class="hero-shot">
-        <div class="frame">
-          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="frame-img">
-            <img src="assets/shots/home-thread.png" width="1440" height="900" alt="The Plutos home screen: a morning brief, a spreadsheet card, a card asking to delete 14 old installers and a progress card, with a rail of three jobs on the left">
-            <span class="moon-orbit" aria-hidden="true"></span>
+      <div class="demo" id="demo">
+        <div class="demo-app" role="group" aria-label="A small example app">
+          <div class="demo-bar"><i></i><i></i><i></i><span>Invoice</span></div>
+          <form class="demo-form" id="demo-form" autocomplete="off" novalidate>
+            <label data-k="customer">Customer<input id="d-customer" value="Rosa's Bakery" maxlength="40"></label>
+            <label data-k="amount">Amount<input id="d-amount" value="240" maxlength="12" inputmode="decimal"></label>
+            <label data-k="secret">Secret code<input id="d-secret" type="password" value="" maxlength="12" placeholder="Type something made up" autocomplete="off"></label>
+            <label class="check" data-k="paid"><input id="d-paid" type="checkbox"> Paid</label>
+            <div class="demo-btns">
+              <button type="submit" data-k="save" id="d-save" disabled>Save</button>
+              <button type="button" data-k="send" id="d-send">Send to Rosa</button>
+            </div>
+          </form>
+          <div class="demo-ok" id="d-ok" role="group" aria-label="Plutos asks you" hidden>
+            <p><b>Send this invoice to Rosa?</b> Sending always waits for you.</p>
+            <div class="demo-btns"><button type="button" id="d-yes">Send it</button><button type="button" id="d-no">Not now</button></div>
           </div>
         </div>
-        <figcaption>The home screen in 0.4.0, from the test suite.</figcaption>
-      </figure>
+        <div class="demo-read">
+          <h2>What the assistant reads</h2>
+          <ol class="tree" id="d-tree" aria-label="The app's controls, as text"></ol>
+          <div class="changes">
+            <h3>What just changed</h3>
+            <ol id="d-log" aria-live="polite"><li class="quiet">Change something in the app.</li></ol>
+          </div>
+          <div class="asks">
+            <h3>Or ask the assistant</h3>
+            <div class="ask-row"><button type="button" data-ask="paid">Mark it as paid</button><button type="button" data-ask="save">Save it</button><button type="button" data-ask="send">Send it to Rosa</button></div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note">An example that runs in your browser. Nothing you type is sent anywhere. The lines are in the protocol's real format.</p>
     </div>
   </section>
 
-  <section class="section" id="assistant" aria-labelledby="assistant-title">
+  <section class="section" id="pap" aria-labelledby="pap-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="pap-title">The Plutos Agent Protocol.</h2>
+        <p>It's a common language between apps and assistants. The app sends a short description of its window, then only what changes. Four things follow from that.</p>
+      </div>
+      <dl class="gains">
+        <div><dt>It reads instead of looking.</dt><dd>One step is a few short lines of text instead of a whole picture, about 12 times less for the model to take in.<sup><a href="#targets" aria-label="Design target, see the note">*</a></sup></dd></div>
+        <div><dt>It's quicker.</dt><dd>A step should take about 0.9 seconds instead of 5.5. The app says when it has finished, so nobody waits and looks again.<sup><a href="#targets" aria-label="Design target, see the note">*</a></sup></dd></div>
+        <div><dt>It presses the right thing.</dt><dd>"Save" is a named control, not a spot on the screen. It stays the same when the window moves or the language changes.</dd></div>
+        <div><dt>It can stay on your computer.</dt><dd>Text is small enough for a model on your own machine, so it's designed to work with the internet off.</dd></div>
+      </dl>
+      <p class="note" id="targets">* Design targets, calculated in the <a href="https://github.com/plutos-operating-system/plutos-os/blob/main/docs/design/2026-12-15-plutos-agent-protocol.md#benchmarks">specification</a>. We haven't measured them yet, and we'll publish the real numbers when we have.</p>
+    </div>
+  </section>
+
+  <section class="section tint" id="rules" aria-labelledby="rules-title">
     <div class="wrap grid">
-      <h2 id="assistant-title" class="col-6">Plutos has no AI of its own.</h2>
-      <p class="col-5 push-7 body-big">Use your own OpenRouter key, or a model on your computer. The same assistant answers on your home screen, writes your daily brief and runs every job you hand over. Switch later and your files and jobs stay put.</p>
+      <div class="feature-text col-5">
+        <h2 id="rules-title">It knows which buttons are serious.</h2>
+        <p>Every action says what it could do. You decide what may happen without asking, and an app can't call its own action harmless to skip the question.</p>
+        <p>Passwords and private windows are taken out before the assistant sees anything.</p>
+      </div>
+      <ol class="risks col-7" aria-label="Kinds of action, from harmless to serious">
+        <li><b>Read</b><span>Look at what's in the window</span></li>
+        <li><b>Change</b><span>Edit something. You choose whether it asks</span></li>
+        <li><b>Send</b><span>Waits for you</span></li>
+        <li><b>Delete</b><span>Waits for you</span></li>
+        <li><b>Spend</b><span>Only you can do it</span></li>
+      </ol>
     </div>
   </section>
 
-  <section class="section tint" id="desktop" aria-labelledby="desktop-title">
+  <section class="section" id="desktop" aria-labelledby="desktop-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="desktop-title">The home screen is a conversation.</h2>
+        <p>Ask for something and the work comes back as cards you can open, approve or undo. Jobs you've handed over keep going on the left. Windows, files and apps are there whenever you want them.</p>
+      </div>
+      <figure class="wide"><img src="assets/shots/home-everyday.png" width="2000" height="1250" alt="The Plutos home screen: a morning brief, a holiday budget spreadsheet, a card asking before it deletes 14 old installers, and a list of running jobs on the left"><figcaption>The real home screen, with sample data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section tint" id="agent" aria-labelledby="agent-title">
     <div class="wrap grid feature">
       <div class="feature-text col-5">
-        <h2 id="desktop-title">The home screen is a conversation.</h2>
-        <p>There are no desktop icons and no app grid. Open Plutos and the assistant speaks first, with your daily brief and anything you handed over. Work arrives in the thread as cards (documents, spreadsheets, approvals, progress), and opening one fills the screen.</p>
-        <p>On the left, a rail of standing jobs takes the place of the dock. Each job is a background agent with live status, and there is no bin to empty.</p>
+        <h2 id="agent-title">Hand over a job. Check the result.</h2>
+        <p>Say what to keep doing and what it may touch. It works in the background, then shows you every change, so you can keep it all or undo one line.</p>
+        <p class="badge-line"><span class="status testing">In testing</span> Agent mode is switched off by default for now.</p>
       </div>
-      <figure class="feature-img col-7"><img src="assets/shots/home-panel.png" width="1440" height="900" alt="The conversation: brief, spreadsheet card, approval card and a progress card, with a message box at the bottom" loading="lazy"><figcaption>One thread, from the test suite.</figcaption></figure>
+      <figure class="feature-img col-7"><img src="assets/shots/review-everyday.png" width="2000" height="1250" alt="A review card after tidying Downloads: five changes, each with Open and Undo, and buttons to accept or undo them all" loading="lazy"><figcaption>A real review card, with sample data.</figcaption></figure>
     </div>
   </section>
 
-  <section class="section" id="agent" aria-labelledby="agent-title">
-    <div class="wrap grid feature flip">
-      <div class="feature-text col-5">
-        <h2 id="agent-title">Agent mode: it works, you review.</h2>
-        <p>Tell the assistant what to keep doing and what it may touch. It works in the background inside that grant, and nothing sensitive happens without you: deleting, sending and spending all stop at a question. It never types your passwords or approves a payment.</p>
-        <p>When it's done, the result comes back as a Review card in your thread. You approve it, look closer, or say not now.</p>
-      </div>
-      <div class="feature-img col-7 stack">
-        <figure><img class="flat" src="assets/shots/home-jobcard.png" width="760" height="227" alt="A job card: Sunday evening, check my assignments. When: Sundays at 18:00. Looks at: your files, your documents. Asks you first: anything that changes or deletes something. Never: send messages, spend money." loading="lazy"><figcaption>The terms of a job, written in plain words.</figcaption></figure>
-        <figure><img class="flat" src="assets/shots/home-approval.png" width="760" height="126" alt="A card reading Needs your OK: Delete 14 old installers from Downloads, with buttons Delete them, See the list and Not now" loading="lazy"><figcaption>A Review card. Both from the test suite.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section tint" id="office" aria-labelledby="office-title">
+  <section class="section" id="office" aria-labelledby="office-title">
     <div class="wrap grid feature">
       <div class="feature-text col-5">
         <h2 id="office-title">Word and Excel files stay Word and Excel files.</h2>
@@ -108,71 +153,32 @@
     </div>
   </section>
 
-  <section class="section" id="signin" aria-labelledby="signin-title">
-    <div class="wrap grid feature flip">
-      <div class="feature-text col-5">
-        <h2 id="signin-title">A sign-in screen with some care in it.</h2>
-        <p>A big clock, your name, and Pluto's heart setting over the hills. When your computer is locked, it tells you what happened overnight, like updates that installed, and lets you ask for music without unlocking.</p>
-      </div>
-      <figure class="feature-img col-7"><img src="assets/shots/greeter-single.png" width="1440" height="900" alt="The Plutos sign-in screen: a large clock reading 10:42, the user Asha, and a heart-shaped sun over rust-coloured hills" loading="lazy"><figcaption>The sign-in screen in 0.4.0, from the test suite.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="section tint" id="settings" aria-labelledby="settings-title">
-    <div class="wrap grid feature">
-      <div class="feature-text col-5">
-        <h2 id="settings-title">Settings you can search.</h2>
-        <p>One list covers the assistant and your privacy, Wi-Fi, displays, sound, accessibility, updates and recovery. Type what you want to change into the search box, or just ask the assistant.</p>
-      </div>
-      <figure class="feature-img col-7"><img src="assets/shots/settings.png" width="900" height="770" alt="Plutos Settings: a searchable sidebar grouped into Assistant, Connections, This computer, You and System, with Wi-Fi and network open" loading="lazy"><figcaption>Settings in 0.4.0, from the test suite.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="section" id="pap" aria-labelledby="pap-title">
-    <div class="wrap grid feature">
-      <div class="feature-text col-5">
-        <h2 id="pap-title">Apps that tell the assistant what they show.</h2>
-        <p class="badge-line"><span class="status coming">Coming</span> Being built in the open, and switched off by default.</p>
-        <p>Most assistants use a computer from pictures: take a screenshot, guess where the button is, click, look again. With the Plutos Agent Protocol, an app describes itself as a live, named list. The assistant reads what changed and presses "Save" by name.</p>
-        <p>Passwords and private windows are removed before the assistant sees anything. Sending, deleting and paying never rest on a guessed click.</p>
-        <p>It's an open draft under Apache-2.0. We're looking for people to bring it to GTK, Qt and web apps.</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/plutos-operating-system/plutos-os/blob/main/docs/design/2026-12-15-plutos-agent-protocol.md">Read the specification</a>
-          <a class="button ghost" href="https://github.com/plutos-operating-system/plutos-os#the-plutos-agent-protocol">See it on GitHub</a>
-        </div>
-      </div>
-      <figure class="feature-img col-7 pap">
-        <table>
-          <caption>One step of work on the screen</caption>
-          <thead><tr><td></td><th scope="col">From screenshots</th><th scope="col">With PAP</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">The model reads</th><td>An image, about 1,500 tokens</td><td>Text, about 125 tokens</td></tr>
-            <tr><th scope="row">Time</th><td>About 5.5 seconds</td><td>About 0.9 seconds</td></tr>
-            <tr><th scope="row">It acts on</th><td>A guessed point</td><td>A named control</td></tr>
-            <tr><th scope="row">Works offline</th><td>No</td><td>Yes, with a local model</td></tr>
-          </tbody>
-        </table>
-        <figcaption>Design targets, calculated in the specification. Not measured yet.</figcaption>
-      </figure>
+  <section class="section tint" id="assistant" aria-labelledby="assistant-title">
+    <div class="wrap grid">
+      <h2 id="assistant-title" class="col-5">You choose the model.</h2>
+      <p class="col-7 body-big">Use your own OpenRouter key, or a model on your computer. One switch keeps everything on your device. Change the model later, and your files and jobs stay where they are.</p>
     </div>
   </section>
 
   <section class="section dark" id="phone" aria-labelledby="phone-title">
-    <div class="wrap grid feature">
-      <div class="feature-text col-5">
-        <h2 id="phone-title">Run it from your phone.</h2>
-        <p class="badge-line"><span class="status coming">Coming</span> Not built yet. This is the plan.</p>
-        <p>Scan a QR code once to pair your phone with your computer. Then send it a task, watch the progress, and approve or decline the result from a screenshot with your private details blacked out.</p>
-        <p>The link is end-to-end encrypted. It passes through a relay that Plutos runs, and the relay only ever sees ciphertext, so it can't read your tasks or your screen.</p>
+    <div class="wrap">
+      <div class="head">
+        <h2 id="phone-title">Your computer, from your phone.</h2>
+        <p>Scan a code once to pair them. Then give it a job from anywhere, watch it work, and answer when it asks. Everything between the two is encrypted, so the server in the middle can't read it.</p>
+        <p class="badge-line"><span class="status coming">Coming</span> The app for iPhone and Android is built and being tested. It isn't in the stores yet.</p>
       </div>
-      <div class="col-7 phone-wrap">
-        <div class="phone" role="group" aria-label="Mock-up of the phone app, coming later">
-          <div class="phone-in">
-            <div class="phone-top"><b>Asha's laptop</b><span class="lock">&#9679; Encrypted</span></div>
-            <div class="pcard"><b>Finish the holiday budget</b><div class="track"><i></i></div><span class="muted">Step 3 of 4. Formatting the tables</span></div>
-            <div class="pshot" role="img" aria-label="Screenshot with private details covered by black bars"><span></span><span class="x"></span><span class="w80"></span><span class="x w40"></span><small>Screenshot. Private details are hidden.</small></div>
-            <div class="pbtns"><span class="pill fill">Approve</span><span class="pill">Decline</span></div>
-          </div>
+      <div class="phones"><!--PHONES--></div>
+    </div>
+  </section>
+
+  <section class="section" id="build" aria-labelledby="build-title">
+    <div class="wrap grid">
+      <div class="feature-text col-7">
+        <h2 id="build-title">Open for every app, not only ours.</h2>
+        <p>The protocol is an open draft under Apache-2.0. Plutos's own apps speak it first. We're looking for people to bring it to GTK, Qt and web apps, and to build the everyday apps Plutos still needs.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/plutos-operating-system/plutos-os/blob/main/docs/design/2026-12-15-plutos-agent-protocol.md">Read the specification</a>
+          <a class="button ghost" href="https://github.com/plutos-operating-system/plutos-os/issues/73">Pick an app to build</a>
         </div>
       </div>
     </div>
