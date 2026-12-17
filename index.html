@@ -30,6 +30,7 @@
     <nav id="nav" aria-label="Main">
       <a href="#desktop">Desktop</a>
       <a href="#agent">Agent mode</a>
+      <a href="#pap">Protocol</a>
       <a href="#phone">Phone</a>
       <a href="#roadmap">Roadmap</a>
       <a href="https://github.com/plutos-operating-system/plutos-os">GitHub</a>
@@ -127,6 +128,35 @@
     </div>
   </section>
 
+  <section class="section" id="pap" aria-labelledby="pap-title">
+    <div class="wrap grid feature">
+      <div class="feature-text col-5">
+        <h2 id="pap-title">Apps that tell the assistant what they show.</h2>
+        <p class="badge-line"><span class="status coming">Coming</span> Being built in the open, and switched off by default.</p>
+        <p>Most assistants use a computer from pictures: take a screenshot, guess where the button is, click, look again. With the Plutos Agent Protocol, an app describes itself as a live, named list. The assistant reads what changed and presses "Save" by name.</p>
+        <p>Passwords and private windows are removed before the assistant sees anything. Sending, deleting and paying never rest on a guessed click.</p>
+        <p>It's an open draft under Apache-2.0. We're looking for people to bring it to GTK, Qt and web apps.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/plutos-operating-system/plutos-os/blob/main/docs/design/2026-12-15-plutos-agent-protocol.md">Read the specification</a>
+          <a class="button ghost" href="https://github.com/plutos-operating-system/plutos-os#the-plutos-agent-protocol">See it on GitHub</a>
+        </div>
+      </div>
+      <figure class="feature-img col-7 pap">
+        <table>
+          <caption>One step of work on the screen</caption>
+          <thead><tr><td></td><th scope="col">From screenshots</th><th scope="col">With PAP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The model reads</th><td>An image, about 1,500 tokens</td><td>Text, about 125 tokens</td></tr>
+            <tr><th scope="row">Time</th><td>About 5.5 seconds</td><td>About 0.9 seconds</td></tr>
+            <tr><th scope="row">It acts on</th><td>A guessed point</td><td>A named control</td></tr>
+            <tr><th scope="row">Works offline</th><td>No</td><td>Yes, with a local model</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Design targets, calculated in the specification. Not measured yet.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section dark" id="phone" aria-labelledby="phone-title">
     <div class="wrap grid feature">
       <div class="feature-text col-5">
@@ -139,7 +169,7 @@
         <div class="phone" role="group" aria-label="Mock-up of the phone app, coming later">
           <div class="phone-in">
             <div class="phone-top"><b>Asha's laptop</b><span class="lock">&#9679; Encrypted</span></div>
-            <div class="pcard"><b>Finish the chemistry lab write-up</b><div class="track"><i></i></div><span class="muted">Step 3 of 4. Formatting the tables</span></div>
+            <div class="pcard"><b>Finish the holiday budget</b><div class="track"><i></i></div><span class="muted">Step 3 of 4. Formatting the tables</span></div>
             <div class="pshot" role="img" aria-label="Screenshot with private details covered by black bars"><span></span><span class="x"></span><span class="w80"></span><span class="x w40"></span><small>Screenshot. Private details are hidden.</small></div>
             <div class="pbtns"><span class="pill fill">Approve</span><span class="pill">Decline</span></div>
           </div>
