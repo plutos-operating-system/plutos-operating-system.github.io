@@ -92,9 +92,117 @@
   <section class="section" id="pap" aria-labelledby="pap-title">
     <div class="wrap">
       <div class="head">
-        <h2 id="pap-title">The Plutos Agent Protocol.</h2>
-        <p>It's a common language between apps and assistants. The app sends a short description of its window, then only what changes. Four things follow from that.</p>
+        <h2 id="pap-title">The Plutos Agent Protocol, explained.</h2>
+        <p>It's a common language between apps and assistants. Think of giving someone a list of the buttons, instead of a photo of them.</p>
       </div>
+      <div class="ways">
+        <div>
+          <h3>Working from pictures</h3>
+          <ol>
+            <li>Take a picture of the whole screen</li>
+            <li>Send it to the model and wait</li>
+            <li>Guess where the button is</li>
+            <li>Click that spot, and hope</li>
+            <li>Take another picture to see what happened</li>
+          </ol>
+          <p>Every step starts again from a new picture. If the window moves, the click can miss.</p>
+        </div>
+        <div class="new">
+          <h3>With the protocol</h3>
+          <ol>
+            <li>The app says what's in its window</li>
+            <li>The assistant reads a few lines of text</li>
+            <li>It presses the button by name</li>
+            <li>The app says what changed</li>
+          </ol>
+          <p>There's no picture and no guess. The next step starts from what changed.</p>
+        </div>
+      </div>
+      <div class="seq" role="group" aria-labelledby="seq-title">
+        <h3 id="seq-title">What happens when you ask for something</h3>
+        <p class="seq-lead">You say: "Mark Rosa's invoice as paid and send it." Read it from top to bottom.</p>
+        <div class="lanes">
+          <div class="actors" aria-hidden="true"><span>You</span><span>Assistant<small>the model you chose</small></span><span class="gate">Plutos<small>guards and asks</small></span><span>Invoice app</span></div>
+          <ol class="steps-seq">
+            <li class="left" style="--a:6;--b:8">
+              <span class="who">Invoice app to Plutos</span>
+              <div class="msg"><b>"Here is my window."</b></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <p>The app lists its buttons and fields once. After this it only sends changes.</p>
+            </li>
+            <li class="right" style="--a:2;--b:6">
+              <span class="who">You to Plutos</span>
+              <div class="msg"><b>"Mark Rosa's invoice as paid and send it."</b></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <p>You ask in your own words.</p>
+            </li>
+            <li class="left" style="--a:4;--b:6">
+              <span class="who">Plutos to Assistant</span>
+              <div class="msg"><b>Your request, and a few lines of text</b><code>[paid] check box "Paid"<br>[send] button "Send to Rosa"</code></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <p>Plutos leaves out passwords and private windows.</p>
+            </li>
+            <li class="right" style="--a:4;--b:6">
+              <span class="who">Assistant to Plutos</span>
+              <div class="msg"><b>"Tick Paid."</b><code>press [paid]</code></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <p>The assistant picks a control by its name.</p>
+            </li>
+            <li class="right" style="--a:6;--b:8">
+              <span class="who">Plutos to Invoice app</span>
+              <div class="msg"><b>Go ahead</b></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <p>A small change, so it goes straight through.</p>
+            </li>
+            <li class="left" style="--a:6;--b:8">
+              <span class="who">Invoice app to Plutos</span>
+              <div class="msg"><b>"Paid is ticked now."</b></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <p>The app says what changed.</p>
+            </li>
+            <li class="left" style="--a:4;--b:6">
+              <span class="who">Plutos to Assistant</span>
+              <div class="msg"><b>Only the line that changed</b><code>~ [paid] check box "Paid" checked</code></div>
+              <span class="arrow" aria-hidden="true"></span>
+            </li>
+            <li class="right" style="--a:4;--b:6">
+              <span class="who">Assistant to Plutos</span>
+              <div class="msg"><b>"Press Send."</b><code>press [send]</code></div>
+              <span class="arrow" aria-hidden="true"></span>
+            </li>
+            <li class="ask left" style="--a:2;--b:6">
+              <span class="who">Plutos to You</span>
+              <div class="msg"><b>"Send this invoice to Rosa?"</b></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <p>Sending is serious, so Plutos stops and asks you.</p>
+            </li>
+            <li class="ask right" style="--a:2;--b:6">
+              <span class="who">You to Plutos</span>
+              <div class="msg"><b>"Yes, send it."</b></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <p>Say no, and nothing is sent.</p>
+            </li>
+            <li class="right" style="--a:6;--b:8">
+              <span class="who">Plutos to Invoice app</span>
+              <div class="msg"><b>Go ahead</b></div>
+              <span class="arrow" aria-hidden="true"></span>
+              <p>The app's own Send button is pressed, by name.</p>
+            </li>
+            <li class="left" style="--a:6;--b:8">
+              <span class="who">Invoice app to Plutos</span>
+              <div class="msg"><b>"Sent."</b></div>
+              <span class="arrow" aria-hidden="true"></span>
+            </li>
+            <li class="left" style="--a:2;--b:6">
+              <span class="who">Plutos to You</span>
+              <div class="msg"><b>"Done. The invoice is marked as paid and sent."</b></div>
+              <span class="arrow" aria-hidden="true"></span>
+            </li>
+          </ol>
+        </div>
+        <p class="note">This is how it works when the protocol is switched on. The assistant never talks to the app directly: Plutos is always in between, and an app can't skip the question.</p>
+      </div>
+      <h3 class="gains-title">Why it's better</h3>
       <dl class="gains">
         <div><dt>It reads instead of looking.</dt><dd>One step is a few short lines of text instead of a whole picture, about 12 times less for the model to take in.<sup><a href="#targets" aria-label="Design target, see the note">*</a></sup></dd></div>
         <div><dt>It's quicker.</dt><dd>A step should take about 0.9 seconds instead of 5.5. The app says when it has finished, so nobody waits and looks again.<sup><a href="#targets" aria-label="Design target, see the note">*</a></sup></dd></div>

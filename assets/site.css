@@ -253,3 +253,52 @@ figcaption{margin-top:14px;font-size:.92rem;color:var(--muted)}
 .where dl div{display:grid;grid-template-columns:7.2em 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .where dt{font-weight:600}
 .where p{margin-top:8px;font-size:.95rem;color:var(--muted)}
+
+/* The protocol, explained: two ways of working, then one request from start to finish */
+.ways{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:clamp(36px,4vw,56px)}
+.ways>div{padding:clamp(22px,3vw,36px);border-radius:14px;background:var(--tint)}
+.ways .new{background:var(--rust);color:var(--ice)}
+.ways h3{font-size:1.3rem;margin-bottom:18px}
+.ways ol{display:grid;gap:10px;counter-reset:w}
+.ways li{counter-increment:w;display:grid;grid-template-columns:1.8em 1fr}
+.ways li::before{content:counter(w);font-family:var(--f-display);font-weight:700}
+.ways p{margin-top:18px;max-width:34em}
+.seq{margin-top:clamp(56px,7vw,96px)}
+.seq>h3,.gains-title{font-size:clamp(1.3rem,2.2vw,1.8rem)}
+.seq-lead{margin-top:10px;max-width:44em}
+.gains-title{margin-top:clamp(56px,7vw,96px)}
+.gains-title+.gains{margin-top:32px}
+.lanes{margin-top:32px;border-radius:18px;background:var(--ink);color:var(--ice);padding:0 clamp(12px,2vw,28px) 36px}
+.actors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;top:var(--nav-h);z-index:2;background:var(--ink);padding:22px 0 14px;border-radius:18px 18px 0 0}
+.actors span{justify-self:center;text-align:center;font-family:var(--f-display);font-weight:700;font-size:1rem;letter-spacing:-.02em;padding:10px 16px;border-radius:12px;background:var(--moon);min-width:72%}
+.actors small{display:block;font-family:var(--f-body);font-weight:400;font-size:.82rem;letter-spacing:0;margin-top:2px}
+.actors .gate{background:var(--rust)}
+.steps-seq{counter-reset:q;background:linear-gradient(rgba(244,230,210,.28) 0 0) 12.5% 0/1px 100% no-repeat,linear-gradient(rgba(244,230,210,.28) 0 0) 37.5% 0/1px 100% no-repeat,linear-gradient(var(--lrust) 0 0) 62.5% 0/2px 100% no-repeat,linear-gradient(rgba(244,230,210,.28) 0 0) 87.5% 0/1px 100% no-repeat}
+.steps-seq li{counter-increment:q;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding-top:30px}
+.steps-seq li>*{grid-column:var(--a) / var(--b)}
+.who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.msg{justify-self:center;text-align:center;max-width:calc(100% - 20px);background:var(--ink);padding:2px 10px}
+.msg b{font-weight:600}
+.msg b::before{content:counter(q) ". "}
+.msg code{display:block;color:var(--haze);font-size:.84rem;line-height:1.5;margin-top:4px}
+.arrow{height:2px;background:var(--haze);margin:8px 3px 0;position:relative}
+.arrow::after{content:"";position:absolute;top:-5px;border:6px solid transparent}
+.right .arrow::after{right:-3px;border-left:10px solid var(--haze);border-right:0}
+.left .arrow::after{left:-3px;border-right:10px solid var(--haze);border-left:0}
+.steps-seq p{justify-self:center;text-align:center;font-size:.92rem;line-height:1.45;color:rgba(244,230,210,.8);max-width:min(30em,calc(100% - 20px));background:var(--ink);padding:8px 10px 0}
+.ask .arrow{background:var(--lrust)}
+.ask.left .arrow::after{border-right-color:var(--lrust)}
+.ask.right .arrow::after{border-left-color:var(--lrust)}
+@media (max-width:820px){
+  .ways{grid-template-columns:1fr}
+  .actors{display:none}
+  .lanes{padding:10px 20px 28px}
+  .steps-seq{background:none}
+  .steps-seq li{display:block;padding:20px 0;border-bottom:1px solid rgba(244,230,210,.18)}
+  .steps-seq li:last-child{border-bottom:0}
+  .who{position:static;width:auto;height:auto;clip-path:none;display:block;color:var(--haze);font-size:.9rem;font-weight:600;margin-bottom:4px}
+  .ask .who{color:var(--lrust)}
+  .msg{justify-self:start;text-align:left;padding:0;max-width:none}
+  .arrow{display:none}
+  .steps-seq p{justify-self:start;text-align:left;padding:6px 0 0;max-width:none}
+}
